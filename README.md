@@ -22,6 +22,23 @@ This is static HTML, so no build tools or frameworks are needed for the first ve
 ## What to do next
 Add curated photos, hand-picked stops, a resume link, and individual articles.
 
+## Update the résumé
+
+Install Poppler once with `brew install poppler` on macOS or install
+`poppler-utils` on Debian or Ubuntu. Replace `assets/documents/Ryan Hollis Resume.pdf`
+with the new PDF, then run this command from the repository root.
+
+```sh
+bash scripts/render_resume.sh
+```
+
+The script renders each page as `assets/documents/resume-page-1.png`,
+`resume-page-2.png`, and so on, with a maximum side length of 1,800 pixels.
+Commit the PDF and the regenerated images together. If the page count changes,
+add or remove the image tags in `resume/index.html` and delete any obsolete PNGs.
+If the page size changes, update the corresponding image widths and heights in
+the HTML to match the new PNGs.
+
 ## Regenerate the travel map
 
 The page uses JavaScript and Leaflet. The editable converter is
